@@ -35,7 +35,7 @@ export interface IFishingActionSlot {
   fishSellPrice: number | null;
   experienceEarned: number;
   baitConsumed: boolean;
-  caughtTime: Date | null
+  caughtTime: Date | null;
 }
 
 export type TFishingActionRow = Pick<IFishingAction, 'id' | 'status'> & {

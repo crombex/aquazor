@@ -171,12 +171,12 @@ export class GameService {
         fisherman: fishermanForSimulation,
         location: locationForFishing,
         player: playerStatsForFishing,
-        startedAt
+        startedAt,
       },
       fishBestiary,
     );
 
-    const finishedAt = fishingResult.fishingTime.toISOString()
+    const finishedAt = fishingResult.fishingTime.toISOString();
 
     const baitsToWriteOff = structuredClone(baits).map((bait) => ({
       inventoryBaitId: bait.id,
@@ -249,7 +249,7 @@ export class GameService {
               : null,
             experienceEarned: attempt.experienceEarned,
             baitConsumed: attempt.baitConsumed,
-            caughtTime: attempt.caughtTime
+            caughtTime: attempt.caughtTime,
           };
         });
       await this.gameRepository.createFishingActionSlots({
