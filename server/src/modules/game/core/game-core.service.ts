@@ -22,7 +22,7 @@ import { FishEntity } from '../../bestiary/fish/fish.types';
 @Injectable()
 export class GameCoreService {
   simulate(
-    { rods, baits, fisherman, player, location }: IGameInputData,
+    { rods, baits, fisherman, player, location, startedAt }: IGameInputData,
     fishBestiary: FishEntity[],
   ) {
     const rodsCopy = structuredClone(rods);
@@ -34,9 +34,12 @@ export class GameCoreService {
       totalBaits * gameConstants.slotsPerBait + Math.floor(player.level / 2),
       gameConstants.maxSlots,
     );
-    const fishingTime =
-      slotsNumber * gameConstants.secondsPerSlot -
-      (rods.length - 1) * gameConstants.secondsReductionPerExtraRod;
+    const fishingTime = new Date(
+      startedAt.getTime() +
+        (slotsNumber * gameConstants.secondsPerSlot -
+          (rods.length - 1) * gameConstants.secondsReductionPerExtraRod) *
+          1000,
+    );
 
     const slots = Array.from<void, IGameSlot>({ length: slotsNumber }, () => ({
       bestiaryFish: null,
@@ -45,6 +48,7 @@ export class GameCoreService {
       bait: null,
       experienceEarned: 0,
       baitConsumed: true,
+      caughtTime: null,
     }));
     for (let index = 0; index < slots.length; index++) {
       const slot = slots[index];
@@ -94,7 +98,7 @@ export class GameCoreService {
         }
       }
     }
-    slots.forEach((slot) => {
+    slots.forEach((slot, index) => {
       if (slot.bestiaryFish) {
         const newFreeBaitIndexIfPossible = baitsCopy.findIndex(
           (bait) => bait.quantity > 0,
@@ -162,6 +166,10 @@ export class GameCoreService {
               slot.baitConsumed = true;
             }
           }
+          slot.caughtTime = new Date(
+            startedAt.getTime() +
+              (index + 1) * gameConstants.secondsPerSlot * 1000,
+          );
         }
       }
     });
@@ -172,9 +180,6 @@ export class GameCoreService {
       }
     });
     return {
-      /**
-       * seconds
-       */
       fishingTime,
       attempts: slots,
     };

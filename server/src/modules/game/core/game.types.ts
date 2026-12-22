@@ -17,6 +17,7 @@ export interface IGameInputData {
   location: LocationEntity;
   player: { level: number };
   baits: TBait[];
+  startedAt: Date;
 }
 
 export interface IGameSlot {
@@ -26,6 +27,7 @@ export interface IGameSlot {
   bait: BaitEntity | null;
   experienceEarned: number;
   baitConsumed: boolean;
+  caughtTime: Date | null;
 }
 
 interface IRaritySlot {
