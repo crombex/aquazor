@@ -9,7 +9,7 @@ import {
 
 export class RegisterUserDTO {
   @IsNotEmpty()
-  @MinLength(8)
+  @Length(8, 64)
   password!: string;
 
   @IsNotEmpty()
