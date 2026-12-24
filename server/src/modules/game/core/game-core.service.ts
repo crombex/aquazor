@@ -9,7 +9,7 @@ import {
 import { IGameInputData, IGameSlot, TActualFish } from './game.types';
 import {
   getRandomValue,
-  randomPickInRange,
+  randomIntInRange,
 } from '../../../common/utils/random-pick';
 import {
   getFishRarity,
@@ -53,7 +53,7 @@ export class GameCoreService {
     for (let index = 0; index < slots.length; index++) {
       const slot = slots[index];
       // artificial entropy for shuffling elements in an array
-      const randomNumber = randomPickInRange(16, 256, true);
+      const randomNumber = randomIntInRange(16, 256);
       slot.rod = structuredClone(
         rodsCopy[(index + randomNumber) % rodsCopy.length],
       );
@@ -87,9 +87,7 @@ export class GameCoreService {
           (fish) => fish.rarity === randomRarity,
         );
         slot.bestiaryFish =
-          categoryBestiary[
-            randomPickInRange(0, categoryBestiary.length - 1, true)
-          ];
+          categoryBestiary[randomIntInRange(0, categoryBestiary.length - 1)];
       } else {
         if (slot.bait) {
           baitsCopy[baitIndex].quantity++;
