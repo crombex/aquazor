@@ -31,7 +31,7 @@ export class AuthController {
 
   @HttpCode(204)
   @Post('/register')
-  @UseInterceptors(FileInterceptor('avatar', { limits: { fileSize: 1 } }))
+  @UseInterceptors(FileInterceptor('avatar'))
   async register(
     @Body() userInfo: RegisterUserDTO,
     @Res() res: Response,
