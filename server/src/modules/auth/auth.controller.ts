@@ -18,7 +18,6 @@ import { AuthGuard } from '../guards/auth.guard';
 import { TAuthCookies } from '../cookies/cookies.types';
 import type { Express } from 'express';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ParseImagePipe } from '../../common/pipes/images.pipe';
 import { FilesService } from '../files/files.service';
 import { UseUser } from './auth.decorators';
 
@@ -32,12 +31,12 @@ export class AuthController {
 
   @HttpCode(204)
   @Post('/register')
-  @UseInterceptors(FileInterceptor('avatar', {}))
+  @UseInterceptors(FileInterceptor('avatar', { limits: { fileSize: 1 } }))
   async register(
     @Body() userInfo: RegisterUserDTO,
     @Res() res: Response,
     @Req() req: Request,
-    @UploadedFile(ParseImagePipe) avatar?: Express.Multer.File,
+    @UploadedFile() avatar?: Express.Multer.File,
   ) {
     let avatarUrl: string | undefined;
     if (avatar) {
