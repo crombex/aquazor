@@ -20,17 +20,13 @@ export class InventoryService {
   async getUserInventory({ category, userId }: IGetUserInventoryOptions) {
     switch (category) {
       case EInventoryCategories.FISH:
-        await this.inventoryFishService.getAllUserFish(userId);
-        break;
+        return await this.inventoryFishService.getAllUserFish(userId);
       case EInventoryCategories.BAITS:
-        await this.inventoryBaitsService.getAllUserBaits(userId);
-        break;
+        return await this.inventoryBaitsService.getAllUserBaits(userId);
       case EInventoryCategories.FISHERMEN:
-        await this.inventoryFishermenService.getAllUserFishermen(userId);
-        break;
+        return await this.inventoryFishermenService.getAllUserFishermen(userId);
       case EInventoryCategories.RODS:
-        await this.inventoryRodsService.getAllUserRods(userId);
-        break;
+        return await this.inventoryRodsService.getAllUserRods(userId);
     }
   }
 }

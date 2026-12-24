@@ -12,7 +12,7 @@ export class InventoryController {
   @Get('my')
   async getUserInventory(
     @UseUser('sub') userId: string,
-    @Query('category') { category }: GetCategoryDTO,
+    @Query() { category }: GetCategoryDTO,
   ) {
     return await this.inventoryService.getUserInventory({
       userId,
