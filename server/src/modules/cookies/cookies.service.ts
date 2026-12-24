@@ -30,8 +30,8 @@ export class CookiesService {
     options: CookieOptions = this.defaultCookieOptions,
   ) {
     res.cookie('accessToken', value, {
-      ...options,
       maxAge: this.accessTokenCookieMaxAge,
+      ...options,
     });
   }
 
@@ -41,8 +41,8 @@ export class CookiesService {
     options: CookieOptions = this.defaultCookieOptions,
   ) {
     res.cookie('refreshToken', value, {
-      ...options,
       maxAge: this.refreshTokenCookieMaxAge,
+      ...options,
       path: '/api/auth/refresh-token',
     });
   }
