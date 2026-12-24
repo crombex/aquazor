@@ -1,8 +1,6 @@
-import { BaitEntity } from '../../bestiary/baits/baits.types';
 import { FishEntity } from '../../bestiary/fish/fish.types';
 import { FishermanEntity } from '../../bestiary/fishermen/fishermen.types';
 import { LocationEntity } from '../../bestiary/locations/locations.types';
-import { RodEntity } from '../../bestiary/rods/rods.types';
 import { InventoryBaitEntity } from '../../inventory/inventory-baits/inventory-baits.types';
 import { InventoryFishEntity } from '../../inventory/inventory-fish/inventory-fish.types';
 import { InventoryRodEntity } from '../../inventory/inventory-rods/inventory-rods.types';

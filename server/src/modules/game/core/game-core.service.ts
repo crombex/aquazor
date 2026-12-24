@@ -65,7 +65,6 @@ export class GameCoreService {
         }
       }
       if (baitIndex >= 0) {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const bait = structuredClone(baitsCopy[baitIndex]);
         slot.bait = bait;
         baitsCopy[baitIndex].quantity--;
@@ -105,10 +104,7 @@ export class GameCoreService {
         );
         const rodEfficiencyNormalized = (slot.rod!.efficiency + 1) / 2;
         if (!slot.bait && newFreeBaitIndexIfPossible !== -1) {
-          // eslint-disable-next-line @typescript-eslint/no-unused-vars
-          const bait = structuredClone(
-            baitsCopy[newFreeBaitIndexIfPossible],
-          );
+          const bait = structuredClone(baitsCopy[newFreeBaitIndexIfPossible]);
           slot.bait = bait;
           baitsCopy[newFreeBaitIndexIfPossible].quantity--;
         }

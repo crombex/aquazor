@@ -14,8 +14,6 @@ import { GameCoreService } from './core/game-core.service';
 import { RodsService } from '../bestiary/rods/rods.service';
 import { BaitsService } from '../bestiary/baits/baits.service';
 import { FishermenService } from '../bestiary/fishermen/fishermen.service';
-import { RodEntity } from '../bestiary/rods/rods.types';
-import { BaitEntity } from '../bestiary/baits/baits.types';
 import { TransactionManagerService } from '../transaction-manager/transaction-manager.service';
 import { PoolClient } from 'pg';
 import { GameRepository } from './game.repository';
