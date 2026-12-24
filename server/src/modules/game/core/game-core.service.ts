@@ -47,7 +47,7 @@ export class GameCoreService {
       rod: null,
       bait: null,
       experienceEarned: 0,
-      baitConsumed: true,
+      baitConsumed: false,
       caughtTime: null,
     }));
     for (let index = 0; index < slots.length; index++) {
@@ -68,9 +68,7 @@ export class GameCoreService {
         const bait = structuredClone(baitsCopy[baitIndex]);
         slot.bait = bait;
         baitsCopy[baitIndex].quantity--;
-      } else {
-        slot.baitConsumed = false;
-      }
+      } 
 
       const fertilityNormalized = (location.fertility - 1) / 2;
       const baitRarityNormalized = slot.bait
@@ -164,6 +162,8 @@ export class GameCoreService {
             startedAt.getTime() +
               (index + 1) * gameConstants.secondsPerSlot * 1000,
           );
+        } else if (slot.bait) {
+          slot.baitConsumed = true;
         }
       }
     });
