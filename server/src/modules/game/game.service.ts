@@ -23,6 +23,8 @@ import { mapKeysToCamelCase } from '../../common/utils/change-case';
 import { InventoryFishService } from '../inventory/inventory-fish/inventory-fish.service';
 import { BaitDTO } from './dto/start-fishing.dto';
 import { FishService } from '../bestiary/fish/fish.service';
+import { InventoryRodEntity } from '../inventory/inventory-rods/inventory-rods.types';
+import { InventoryBaitEntity } from '../inventory/inventory-baits/inventory-baits.types';
 
 @Injectable()
 export class GameService {
@@ -127,9 +129,6 @@ export class GameService {
     if (checkErrors.length > 0) {
       throw new BadRequestException(checkErrors.join('\n'));
     }
-    const rodsIdForFishing = rods.map(
-      (rod) => userRods.find((item) => item.id === rod)!.rodId,
-    );
 
     const fishermanForFishing = userFishermen.find(
       (fisher) => fisher.id === fisherman,
@@ -142,27 +141,19 @@ export class GameService {
 
     const playerStatsForFishing = { level: userLevel };
 
-    const rodsForSimulation: RodEntity[] = [];
-    const baitsForSimulation: (BaitEntity & { quantity: number })[] = [];
+    const rodsForSimulation: InventoryRodEntity[] = [];
+    const baitsForSimulation: InventoryBaitEntity[] = [];
     const fishermanForSimulation = await this.fishermenService.findOneById(
       fishermanIdForFishing,
     );
 
-    for (const rodId of rodsIdForFishing) {
-      const bestiaryRod = await this.rodsService.findOneById(rodId);
-      rodsForSimulation.push(bestiaryRod);
-    }
+    rods.forEach((rod) => {
+      rodsForSimulation.push(userRods.find((elem) => elem.id === rod)!);
+    });
 
-    for (const bait of baits) {
-      const inventoryBait = userBaits.find((item) => item.id === bait.id)!;
-      const bestiaryBait = await this.baitsService.findOneById(
-        inventoryBait.baitId,
-      );
-      baitsForSimulation.push({
-        quantity: bait.quantity,
-        ...bestiaryBait,
-      });
-    }
+    baits.forEach((bait) => {
+      baitsForSimulation.push(userBaits.find((elem) => elem.id === bait.id)!);
+    });
 
     const fishingResult = this.gameCoreService.simulate(
       {
@@ -176,7 +167,7 @@ export class GameService {
       fishBestiary,
     );
 
-    const finishedAt = fishingResult.fishingTime.toISOString();
+    const finishedAt = fishingResult.fishingEndingTime.toISOString();
 
     const baitsToWriteOff = structuredClone(baits).map((bait) => ({
       inventoryBaitId: bait.id,
@@ -234,12 +225,8 @@ export class GameService {
             id: crypto.randomUUID(),
             fishingActionId: fishingActionUuid,
             slotNumber: index + 1,
-            inventoryRodId: userRods.find(
-              (item) => item.rodId === attempt.rod!.id,
-            )!.id,
-            inventoryBaitId: attempt.bait
-              ? userBaits.find((item) => item.baitId === attempt.bait!.id)!.id
-              : null,
+            inventoryRodId: attempt.rod!.id,
+            inventoryBaitId: attempt.bait?.id ?? null,
             fishId: attempt.bestiaryFish ? attempt.bestiaryFish.id : null,
             wasCaught: attempt.actualFish ? true : false,
             fishWeight: attempt.actualFish ? attempt.actualFish.weight : null,

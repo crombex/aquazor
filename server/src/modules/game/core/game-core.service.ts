@@ -34,7 +34,7 @@ export class GameCoreService {
       totalBaits * gameConstants.slotsPerBait + Math.floor(player.level / 2),
       gameConstants.maxSlots,
     );
-    const fishingTime = new Date(
+    const fishingEndingTime = new Date(
       startedAt.getTime() +
         (slotsNumber * gameConstants.secondsPerSlot -
           (rods.length - 1) * gameConstants.secondsReductionPerExtraRod) *
@@ -66,7 +66,7 @@ export class GameCoreService {
       }
       if (baitIndex >= 0) {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const { quantity, ...bait } = structuredClone(baitsCopy[baitIndex]);
+        const bait = structuredClone(baitsCopy[baitIndex]);
         slot.bait = bait;
         baitsCopy[baitIndex].quantity--;
       } else {
@@ -106,7 +106,7 @@ export class GameCoreService {
         const rodEfficiencyNormalized = (slot.rod!.efficiency + 1) / 2;
         if (!slot.bait && newFreeBaitIndexIfPossible !== -1) {
           // eslint-disable-next-line @typescript-eslint/no-unused-vars
-          const { quantity, ...bait } = structuredClone(
+          const bait = structuredClone(
             baitsCopy[newFreeBaitIndexIfPossible],
           );
           slot.bait = bait;
@@ -180,7 +180,7 @@ export class GameCoreService {
       }
     });
     return {
-      fishingTime,
+      fishingEndingTime,
       attempts: slots,
     };
   }
