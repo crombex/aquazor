@@ -150,7 +150,11 @@ export class GameService {
     });
 
     baits.forEach((bait) => {
-      baitsForSimulation.push(userBaits.find((elem) => elem.id === bait.id)!);
+      const userBait = userBaits.find((elem) => elem.id === bait.id)!;
+      baitsForSimulation.push({
+        ...userBait,
+        quantity: bait.quantity,
+      });
     });
 
     const fishingResult = this.gameCoreService.simulate(
@@ -170,18 +174,22 @@ export class GameService {
     const baitsToWriteOff = structuredClone(baits).map((bait) => ({
       inventoryBaitId: bait.id,
       quantity: 0,
-      baitId: userBaits.find((elem) => elem.id === bait.id)!.baitId,
     }));
 
     fishingResult.attempts.forEach((slot) => {
       if (slot.baitConsumed) {
-        baitsToWriteOff.find((elem) => elem.baitId === slot.bait!.id)!
+        baitsToWriteOff.find((elem) => elem.inventoryBaitId === slot.bait!.id)!
           .quantity++;
       }
     });
 
+    const rodsToMark = new Set<string>();
+    for (const { rod } of fishingResult.attempts) {
+      rodsToMark.add(rod!.id);
+    }
+
     await this.transactionManager.run(async (client: PoolClient) => {
-      for (const rodId of rods) {
+      for (const rodId of rodsToMark) {
         await this.inventoryRodsService.markBusy(
           { rodId, startedAt: startedAt.toISOString(), finishedAt },
           client,
