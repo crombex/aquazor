@@ -29,13 +29,10 @@ export class LocationsRepository {
   }
 
   async addForUser({ locationId, userId, connection }: TAddLocationForUser) {
-    const sqlQuery =
-      'INSERT INTO users_locations (user_id, location_id) VALUES ($1, $2)';
-    if (connection) {
-      await connection.query(sqlQuery, [userId, locationId]);
-    } else {
-      await this.pool.query(sqlQuery, [userId, locationId]);
-    }
+    await connection.query(
+      'INSERT INTO users_locations (user_id, location_id) VALUES ($1, $2)',
+      [userId, locationId],
+    );
   }
 
   async hasUserLocation(userId: string, locationId: string) {

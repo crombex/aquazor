@@ -90,11 +90,9 @@ export class InventoryBaitsRepository {
     amount,
     connection,
   }: TChangeInvenoryBaitsAmount) {
-    const sqlQuery = `UPDATE inventory_baits SET quantity = quantity + $1 WHERE id = $2`;
-    if (connection) {
-      await connection.query(sqlQuery, [amount, id]);
-    } else {
-      await this.pool.query(sqlQuery, [amount, id]);
-    }
+    await connection.query(
+      `UPDATE inventory_baits SET quantity = quantity + $1 WHERE id = $2`,
+      [amount, id],
+    );
   }
 }

@@ -17,14 +17,12 @@ import {
 export class GameRepository {
   constructor(@Inject(DB_POOL) private readonly pool: Pool) {}
 
-  async getPendingActions(connection?: PoolClient) {
-    const sqlQuery = `SELECT * FROM fishing_actions WHERE status = 'pending' AND finished_at <= NOW() LIMIT 20`;
-    let result: TFishingActionRow[];
-    if (connection) {
-      result = (await connection.query<TFishingActionRow>(sqlQuery)).rows;
-    } else {
-      result = (await this.pool.query<TFishingActionRow>(sqlQuery)).rows;
-    }
+  async getPendingActions() {
+    const result = (
+      await this.pool.query<TFishingActionRow>(
+        `SELECT * FROM fishing_actions WHERE status = 'pending' AND finished_at <= NOW() LIMIT 20`,
+      )
+    ).rows;
     return result;
   }
 

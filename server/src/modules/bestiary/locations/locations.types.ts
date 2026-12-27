@@ -23,5 +23,5 @@ export type TLocationRow = Omit<
 export type TAddLocationForUser = {
   locationId: string;
   userId: string;
-  connection?: PoolClient;
+  connection: PoolClient;
 };

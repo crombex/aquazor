@@ -14,14 +14,14 @@ export class UsersRepository {
 
   async createUser(accountInfo: TRegisterData, connection: PoolClient) {
     const { passwordHash, email, birthdate, nickname, avatarUrl } = accountInfo;
-      const accountUUID = (
-        await connection.query<{ id: string }>(
-          `INSERT INTO 
+    const accountUUID = (
+      await connection.query<{ id: string }>(
+        `INSERT INTO 
             users (password_hash, email, birthdate, nickname, avatar_url)
           VALUES ($1, $2, $3, $4, $5) RETURNING id;`,
-          [passwordHash, email, birthdate, nickname, avatarUrl],
-        )
-      ).rows[0].id;
+        [passwordHash, email, birthdate, nickname, avatarUrl],
+      )
+    ).rows[0].id;
 
     return accountUUID;
   }
@@ -61,12 +61,10 @@ export class UsersRepository {
     amount,
     connection,
   }: TChangeUserCoinsAmount) {
-    const sqlQuery = `UPDATE users SET coins = coins + $1 WHERE id = $2`;
-    if (connection) {
-      await connection.query(sqlQuery, [amount, userId]);
-    } else {
-      await this.pool.query(sqlQuery, [amount, userId]);
-    }
+    await connection.query(
+      `UPDATE users SET coins = coins + $1 WHERE id = $2`,
+      [amount, userId],
+    );
   }
 
   async changeExperienceAmount({

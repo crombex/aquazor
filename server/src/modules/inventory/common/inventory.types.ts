@@ -15,10 +15,11 @@ export interface IGetUserInventoryOptions {
 export type TAddInventoryItem<T> = {
   item: T;
   userId: string;
-  connection?: PoolClient;
+  connection: PoolClient;
 };
 
 export type TRemoveInventoryItem = {
   id: string;
-  connection?: PoolClient;
+  connection: PoolClient;
+  userId: string;
 };

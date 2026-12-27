@@ -57,7 +57,7 @@ export type TUserFindOptions = {
 export type TChangeUserCoinsAmount = {
   userId: string;
   amount: number;
-  connection?: PoolClient;
+  connection: PoolClient;
 };
 
 export type TChangeUserExperienceAmount = TChangeUserCoinsAmount;

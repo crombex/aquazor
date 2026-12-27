@@ -25,5 +25,5 @@ export type TInventoryBaitRow = Omit<
 export type TChangeInvenoryBaitsAmount = {
   id: string;
   amount: number;
-  connection?: PoolClient;
+  connection: PoolClient;
 };

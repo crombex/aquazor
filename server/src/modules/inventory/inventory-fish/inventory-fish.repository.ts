@@ -94,12 +94,10 @@ export class InventoryFishRepository {
     }
   }
 
-  async writeOffFish({ id, connection }: TRemoveInventoryItem) {
-    const sqlQuery = `UPDATE inventory_fish SET is_sold = TRUE WHERE id = $1`;
-    if (connection) {
-      await connection.query(sqlQuery, [id]);
-    } else {
-      await this.pool.query(sqlQuery, [id]);
-    }
+  async writeOffFish({ id, connection, userId }: TRemoveInventoryItem) {
+    await connection.query(
+      `UPDATE inventory_fish SET is_sold = TRUE WHERE id = $1 AND user_id = $2 AND is_sold = FALSE`,
+      [id, userId],
+    );
   }
 }
