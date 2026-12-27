@@ -1,5 +1,7 @@
 import {
   BadRequestException,
+  forwardRef,
+  Inject,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -21,6 +23,8 @@ export class UsersService {
   constructor(
     private readonly usersRepository: UsersRepository,
     private readonly transactionManagerService: TransactionManagerService,
+
+    @Inject(forwardRef(() => GameService))
     private readonly gameService: GameService,
   ) {}
 

@@ -1,4 +1,9 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  forwardRef,
+  Inject,
+  Injectable,
+} from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { InventoryRodsService } from '../inventory/inventory-rods/inventory-rods.service';
 import { InventoryBaitsService } from '../inventory/inventory-baits/inventory-baits.service';
@@ -27,6 +32,7 @@ import { InventoryBaitEntity } from '../inventory/inventory-baits/inventory-bait
 @Injectable()
 export class GameService {
   constructor(
+    @Inject(forwardRef(() => UsersService))
     private readonly usersService: UsersService,
     private readonly inventoryRodsService: InventoryRodsService,
     private readonly inventoryBaitsService: InventoryBaitsService,
