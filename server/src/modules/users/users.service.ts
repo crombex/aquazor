@@ -73,13 +73,10 @@ export class UsersService {
   async createUser(registerInfo: TRegisterData) {
     let userId = '';
     await this.transactionManagerService.run(async (client: PoolClient) => {
-      userId = await this.usersRepository.createUser(
-        registerInfo,
-        client,
-      );
+      userId = await this.usersRepository.createUser(registerInfo, client);
       await this.gameService.grantStarterKit(userId, client);
     });
-    return userId
+    return userId;
   }
 
   async findOneByEmail(
@@ -168,26 +165,34 @@ export class UsersService {
     }
   }
 
-  async changeCoinsAmount({ userId, amount, ...rest }: TChangeUserCoinsAmount) {
+  async changeCoinsAmount({
+    userId,
+    amount,
+    connection,
+  }: TChangeUserCoinsAmount) {
     const foundUser = (await this.findOneById(userId, {
       includeSensitiveData: true,
-      connection: rest.connection,
+      connection,
     })) as UserEntity;
     this.checkUserValidity(foundUser);
     if (amount < 0 && foundUser.coins < Math.abs(amount)) {
       throw new BadRequestException('Not enough coins to write off');
     }
-    await this.usersRepository.changeCoinsAmount({ userId, amount, ...rest });
+    await this.usersRepository.changeCoinsAmount({
+      userId,
+      amount,
+      connection,
+    });
   }
 
   async changeExperienceAmount({
     userId,
     amount,
-    ...rest
+    connection,
   }: TChangeUserExperienceAmount) {
     const foundUser = (await this.findOneById(userId, {
       includeSensitiveData: true,
-      connection: rest.connection,
+      connection,
     })) as UserEntity;
     this.checkUserValidity(foundUser);
     if (amount < 0 && foundUser.experience < Math.abs(amount)) {
@@ -196,7 +201,7 @@ export class UsersService {
     await this.usersRepository.changeExperienceAmount({
       userId,
       amount,
-      ...rest,
+      connection,
     });
   }
 }
