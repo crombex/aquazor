@@ -68,7 +68,7 @@ export class GameCoreService {
         const bait = structuredClone(baitsCopy[baitIndex]);
         slot.bait = bait;
         baitsCopy[baitIndex].quantity--;
-      } 
+      }
 
       const fertilityNormalized = (location.fertility - 1) / 2;
       const baitRarityNormalized = slot.bait
