@@ -12,10 +12,17 @@ import {
   UserEntity,
 } from './users.types';
 import { TUserEntityMapped, TUserFindOptions } from './users.types';
+import { TransactionManagerService } from '../transaction-manager/transaction-manager.service';
+import { PoolClient } from 'pg';
+import { GameService } from '../game/game.service';
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly usersRepository: UsersRepository) {}
+  constructor(
+    private readonly usersRepository: UsersRepository,
+    private readonly transactionManagerService: TransactionManagerService,
+    private readonly gameService: GameService,
+  ) {}
 
   private mapRoles(roles: string) {
     return roles.split(';').filter(Boolean);
@@ -63,8 +70,16 @@ export class UsersService {
     return rounds;
   }
 
-  createUser(registerInfo: TRegisterData) {
-    return this.usersRepository.createUser(registerInfo);
+  async createUser(registerInfo: TRegisterData) {
+    let userId = '';
+    await this.transactionManagerService.run(async (client: PoolClient) => {
+      userId = await this.usersRepository.createUser(
+        registerInfo,
+        client,
+      );
+      await this.gameService.grantStarterKit(userId, client);
+    });
+    return userId
   }
 
   async findOneByEmail(

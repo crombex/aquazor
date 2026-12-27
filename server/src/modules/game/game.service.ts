@@ -367,4 +367,47 @@ export class GameService {
     }
     return normalizedResult;
   }
+
+  async grantStarterKit(userId: string, client: PoolClient) {
+    await this.usersService.changeCoinsAmount({
+      userId,
+      amount: 100,
+      connection: client,
+    });
+    await this.inventoryRodsService.addRod({
+      userId,
+      item: {
+        userId,
+        rodId: '515f66d8-88d9-4f5e-a453-b38813593d92',
+        status: 'free',
+        id: crypto.randomUUID(),
+      },
+      connection: client,
+    });
+    await this.inventoryFishermenService.addFisherman({
+      userId,
+      item: {
+        userId,
+        fishermanId: '7497aac9-5202-433c-b5ba-d6da2c0fad5e',
+        status: 'free',
+        id: crypto.randomUUID(),
+      },
+      connection: client,
+    });
+    await this.inventoryBaitsService.addBait({
+      userId,
+      item: {
+        userId,
+        baitId: '706a956c-911a-4488-833a-7a8920e2a064',
+        quantity: 20,
+        id: crypto.randomUUID(),
+      },
+      connection: client,
+    });
+    await this.locationsService.addForUser({
+      userId,
+      locationId: '92087b97-f30f-473e-8a90-00f90bf0ef12',
+      connection: client,
+    });
+  }
 }

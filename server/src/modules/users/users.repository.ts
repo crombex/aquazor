@@ -12,28 +12,16 @@ import {
 export class UsersRepository {
   constructor(@Inject(DB_POOL) private pool: Pool) {}
 
-  async createUser(accountInfo: TRegisterData) {
-    const client = await this.pool.connect();
+  async createUser(accountInfo: TRegisterData, connection: PoolClient) {
     const { passwordHash, email, birthdate, nickname, avatarUrl } = accountInfo;
-    let accountUUID: string;
-
-    try {
-      await client.query('BEGIN');
-      accountUUID = (
-        await client.query<{ id: string }>(
+      const accountUUID = (
+        await connection.query<{ id: string }>(
           `INSERT INTO 
             users (password_hash, email, birthdate, nickname, avatar_url)
           VALUES ($1, $2, $3, $4, $5) RETURNING id;`,
           [passwordHash, email, birthdate, nickname, avatarUrl],
         )
       ).rows[0].id;
-      await client.query('COMMIT');
-    } catch (error) {
-      await client.query('ROLLBACK');
-      throw new Error(`Error while creating user account: ${error}`);
-    } finally {
-      client.release();
-    }
 
     return accountUUID;
   }
