@@ -32,7 +32,7 @@ INSERT INTO baits (
   'uncommon',
   'public/images/baits/motyl.png',
   'крошечный червячок, который живет в воде и является любимой приманкой для многих рыб',
-  0.21,
+  0.28,
   25,
   13,
   3
@@ -46,7 +46,7 @@ INSERT INTO baits (
   'rare',
   'public/images/baits/kukuruznoe-zerno.png',
   'зерно кукурузы, которое привлекает многих рыб, особенно карпов',
-  0.35,
+  0.50,
   40,
   20,
   8
@@ -60,7 +60,7 @@ INSERT INTO baits (
   'epic',
   'public/images/baits/zhivoy-losos.png',
   'живой лосось, который является редкой и дорогой приманкой для крупных хищных рыб',
-  0.55,
+  0.66,
   90,
   45,
   15
