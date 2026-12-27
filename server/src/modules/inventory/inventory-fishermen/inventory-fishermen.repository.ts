@@ -31,8 +31,7 @@ export class InventoryFishermenRepository {
         f.description,
         f.luck,
         f.level_required,
-        f.unavailable,
-        f.price
+        f.unavailable
       FROM inventory_fishermen AS inf
       LEFT JOIN fishermen AS f ON f.id = inf.fisherman_id
       WHERE inf.user_id = $1

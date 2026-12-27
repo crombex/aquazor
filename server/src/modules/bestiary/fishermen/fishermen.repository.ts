@@ -17,8 +17,7 @@ export class FishermenRepository {
         description,
         avatar_url,
         level_required,
-        unavailable,
-        price 
+        unavailable
       FROM fishermen WHERE id = $1`,
       [id],
     );
